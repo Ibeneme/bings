@@ -17,12 +17,10 @@ const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
 
-  // Close mobile menu when route changes
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
 
-  // Prevent scrolling when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
     return () => {
@@ -38,7 +36,6 @@ const Navbar: React.FC = () => {
     <>
       <nav className="fixed top-0 inset-x-0 z-[120] px-4 pt-5 md:px-6 md:pt-6 pointer-events-none">
         <div className="max-w-5xl mx-auto flex items-center justify-between bg-[#0C0D0E]/70 backdrop-blur-xl border border-white/[0.08] rounded-full px-5 py-2.5 pointer-events-auto shadow-2xl shadow-black/30 transition-all duration-300">
-          {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
             <div className="relative">
               <div className="absolute inset-0 rounded-full bg-white/10 scale-0 group-hover:scale-150 transition-transform duration-500 opacity-0 group-hover:opacity-100" />
@@ -56,7 +53,6 @@ const Navbar: React.FC = () => {
             </span>
           </Link>
 
-          {/* Desktop Links */}
           <ul className="hidden md:flex items-center gap-8">
             {navItems.map(({ name, path }) => {
               const isActive = pathname === path;
@@ -85,7 +81,6 @@ const Navbar: React.FC = () => {
             })}
           </ul>
 
-          {/* Connect Button */}
           <button
             onClick={handleContact}
             className="hidden md:flex items-center gap-2 text-[9px] uppercase tracking-[0.25em] text-zinc-300 border border-white/15 px-5 py-2 rounded-full hover:border-white/40 hover:text-white hover:bg-white/5 transition-all duration-300"
@@ -93,7 +88,6 @@ const Navbar: React.FC = () => {
             Connect
           </button>
 
-          {/* Mobile Trigger */}
           <button
             className="md:hidden text-zinc-400 hover:text-white transition-colors duration-200 p-1.5 -mr-1"
             onClick={() => setIsOpen(!isOpen)}
@@ -104,9 +98,8 @@ const Navbar: React.FC = () => {
         </div>
       </nav>
 
-      {/* Mobile Overlay */}
       <div
-        className={`fixed inset-0 z-[110] flex flex-col items-center justify-center transition-all duration-500 ${
+        className={`fixed inset-0 z-[110] flex flex-col items-center justify-center transition-opacity duration-500 ${
           isOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -128,13 +121,12 @@ const Navbar: React.FC = () => {
                 key={name}
                 href={path}
                 onClick={() => setIsOpen(false)}
-                style={{
-                  transitionDelay: isOpen ? `${i * 60}ms` : "0ms",
-                  transform: isOpen ? "translateY(0)" : "translateY(12px)",
-                  opacity: isOpen ? 1 : 0,
-                  transition: "transform 0.4s ease, opacity 0.4s ease",
-                }}
-                className={`text-4xl font-light tracking-tight transition-colors duration-200 ${
+                style={{ transitionDelay: isOpen ? `${i * 60}ms` : "0ms" }}
+                className={`text-4xl font-light tracking-tight transition-all duration-[400ms] ease-out ${
+                  isOpen
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-3 opacity-0"
+                } ${
                   isActive ? "text-white" : "text-zinc-500 hover:text-zinc-100"
                 }`}
               >
@@ -149,11 +141,10 @@ const Navbar: React.FC = () => {
               transitionDelay: isOpen
                 ? `${navItems.length * 60 + 40}ms`
                 : "0ms",
-              transform: isOpen ? "translateY(0)" : "translateY(12px)",
-              opacity: isOpen ? 1 : 0,
-              transition: "transform 0.4s ease, opacity 0.4s ease",
             }}
-            className="mt-6 flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-[#ffd000] hover:gap-3 transition-all duration-300"
+            className={`mt-6 flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-[#ffd000] hover:gap-3 transition-all duration-[400ms] ease-out ${
+              isOpen ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+            }`}
           >
             Get in touch <span>→</span>
           </button>
