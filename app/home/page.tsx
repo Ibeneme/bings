@@ -1,14 +1,14 @@
 // app/page.tsx
 import React, { Suspense, lazy } from "react";
-import Hero from "@/components/Hero/Hero";
-import FlagsRow from "@/components/Hero/FlagsRow";
+import Hero from "../../Components/Hero/Hero";
+import FlagsRow from "../../Components/Hero/FlagsRow";
 
-// Lazy load below-the-fold components
-const Projects = lazy(() => import("@/components/Projects/Projects"));
+// Lazy load below-the-fold Components
+const Projects = lazy(() => import("../../Components/Projects/Projects"));
 const AccordionSection = lazy(
-  () => import("@/components/AccordionSection/AccordionSection")
+  () => import("../../Components/AccordionSection/AccordionSection")
 );
-const SlidingPage = lazy(() => import("@/components/Footer/SlidingPage"));
+const SlidingPage = lazy(() => import("../../Components/Footer/SlidingPage"));
 
 export const metadata = {
   title: "Ibeneme Ikenna | Software Developer & ML Engineer",
